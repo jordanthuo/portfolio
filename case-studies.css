@@ -50,3 +50,9 @@
 .case-section p+p{margin-top:14px}
 
 .case-return-home{display:flex;justify-content:center;margin-top:28px}.case-return-home .button{min-width:180px}
+
+.case-image-viewport{overflow:hidden;aspect-ratio:1.42;background:#dfe4e7}
+.case-image-viewport img{height:100%;width:100%;aspect-ratio:auto;object-fit:cover}
+.case-image.cad-photo .case-image-viewport{background:#dedede}
+.case-image.cad-photo .case-image-viewport img{object-fit:contain}
+.case-image.robot-photo .case-image-viewport img{object-position:58% 76%;transform:scale(1.13);transform-origin:58% 75%}

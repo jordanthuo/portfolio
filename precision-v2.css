@@ -165,3 +165,16 @@
 
 @media(max-width:760px){.experience-group{grid-template-columns:76px minmax(0,1fr);gap:16px;padding:22px 0}.experience-group>.role-logo{width:76px;height:64px;padding:6px}.experience-role-head{display:block}.experience-date{align-items:start;text-align:left;margin-top:5px}.experience-date .current{margin-top:5px}.experience-org{margin-bottom:14px}.experience-org h3{font-size:22px}.grouped-roles .experience-roles{padding-left:18px}.grouped-roles .experience-role::before{left:-19px}.grouped-roles .experience-role:not(:last-child)::after{left:-14px}}
 @media(max-width:480px){.experience-group{grid-template-columns:56px minmax(0,1fr);gap:12px;padding:21px 0}.experience-group>.role-logo{width:56px;height:53px;padding:4px}.experience-org h3{font-size:21px}.experience-role h4{font-size:19px}.experience-date{font-size:11px}.experience-description{font-size:15px}.experience-summary{font-size:13px}.grouped-roles .experience-roles{padding-left:16px}.grouped-roles .experience-role::before{left:-17px}.grouped-roles .experience-role:not(:last-child)::after{left:-12px}}
+
+/* Portfolio photography */
+.hero-portrait{width:100%;max-width:470px;justify-self:center;aspect-ratio:4/5}
+.hero-portrait img{object-position:center 19%}
+@media(max-width:760px){.hero-portrait{max-width:400px;aspect-ratio:4/5}}
+.work-image.cad-photo{background:#dedede}
+.work-image.cad-photo img{object-fit:contain}
+.work-image.robot-photo img{object-position:58% 76%;transform:scale(1.18);transform-origin:58% 75%}
+.work-card:hover .work-image.robot-photo img{transform:scale(1.23)}
+.form-trap{position:absolute!important;left:-10000px;height:1px;width:1px;overflow:hidden}
+.contact-form .button:disabled{opacity:.65;cursor:wait;transform:none}
+.contact-form .form-status[data-state="success"]{color:#aee6bc}
+.contact-form .form-status[data-state="error"]{color:#ffc3af}

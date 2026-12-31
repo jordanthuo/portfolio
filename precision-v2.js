@@ -31,5 +31,29 @@
   window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update);}}, {passive:true});window.addEventListener('resize',update);update();
   const copy=d.querySelector('[data-copy]'), status=d.querySelector('.copy-status');
   copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(copy.dataset.copy);status.textContent='Email address copied.';}catch{status.textContent='Email address: '+copy.dataset.copy;}});
-  d.querySelector('#email-form').addEventListener('submit',e=>{e.preventDefault();const values=new FormData(e.currentTarget),subject='Portfolio enquiry from '+values.get('name'),body=values.get('message')+'\n\nFrom: '+values.get('name')+' ('+values.get('email')+')';d.querySelector('.form-status').textContent='Your email app should open. Review the draft and press Send. If it does not open, use the email address or Copy button.';location.href='mailto:jthuo1@outlook.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);});
+  const form=d.querySelector('#email-form'), formStatus=form.querySelector('.form-status'), sendButton=form.querySelector('button[type="submit"]');
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(sendButton.disabled) return;
+    sendButton.disabled=true;
+    sendButton.textContent='Sending…';
+    formStatus.textContent='Sending your message…';
+    formStatus.removeAttribute('data-state');
+    try {
+      const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+      if(!response.ok) {
+        const data=await response.json().catch(()=>({}));
+        throw new Error(data.errors?.map(error=>error.message).join(' ') || 'Unable to send the message.');
+      }
+      form.reset();
+      formStatus.dataset.state='success';
+      formStatus.textContent='Message submitted successfully. Thank you for getting in touch!';
+    } catch(error) {
+      formStatus.dataset.state='error';
+      formStatus.textContent='Your message could not be submitted. Please try again or email me directly using the address shown.';
+    } finally {
+      sendButton.disabled=false;
+      sendButton.textContent='Send message';
+    }
+  });
 })();
